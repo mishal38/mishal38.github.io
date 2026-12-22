@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammed Mishal PK – Data Analyst</title>
+<meta name="claude:search" content="An interactive personal portfolio website for a data analyst. Visitors explore skills with clickable filters that highlight matching roles and projects, expand a career timeline, and browse project case cards. Styled like a newspaper graphics desk with pale pink ground, teal and claret accents and a dashboard illustration. Also known as an online CV, resume site or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff4f0,#271d19);--ink:light-dark(#1a1817,#f6ebe6);--mute:light-dark(#5b4f4b,#bfaea7);--teal:light-dark(#0d7680,#3fb8c2);--claret:light-dark(#990f3d,#e8618c);--line:light-dark(#e9c3b8,#3d2d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 32px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.scroll{overflow-x:auto}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.mono{width:38px;height:38px;border-radius:50%;background:var(--claret);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+nav .links{display:flex;gap:18px;overflow-x:auto;margin-left:auto;font-weight:600;font-size:15px}
+nav .links a{color:var(--ink);text-decoration:none;flex:none;padding:10px 0}
+nav .links a:hover{color:var(--teal)}
+.li{flex:none;width:38px;height:38px;border-radius:8px;background:#0a66c2;color:#fff;display:grid;place-items:center;font-weight:800;text-decoration:none;font-size:17px}
+#prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--claret)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+</style>
+<nav><div class="wrap">
+  <div class="mono" aria-hidden="true">MP</div>
+  <div class="links">
+    <a href="#match">Role match</a><a href="#skills">Skills</a><a href="#console">SQL console</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+  <a class="li" href="https://www.linkedin.com/in/muhammedmishalpk" target="_blank" rel="noopener" aria-label="LinkedIn profile">in</a>
+</div><div id="prog"></div></nav>
+
+<style>
+.hero{padding:56px 0 64px;border:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.kick{font-weight:600;color:var(--claret);margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6.4vw,68px);letter-spacing:-.01em}
+.hero p.sum{font-size:18px;color:var(--mute);max-width:56ch;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:none}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px;border-top:2px solid var(--ink);padding-top:16px}
+.figs b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1}
+.figs span{font-size:14px;color:var(--mute)}
+.dash{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 24px 60px -30px rgba(80,20,30,.35)}
+.dash header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dash h3{font-size:18px}
+.live{font-size:13px;color:var(--teal);font-weight:600;display:flex;align-items:center;gap:6px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.kpis div{border-left:3px solid var(--teal);padding-left:10px}
+.kpis div:nth-child(2){border-color:var(--claret)}
+.kpis small{display:block;font-size:13px;color:var(--mute)}
+.kpis b{font-size:22px}
+#chart{width:100%;height:190px;display:block}
+#chart rect{cursor:pointer}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.seg{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:5px 12px;min-height:34px;font-size:13px;font-weight:600}
+.seg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#play{margin-left:auto}
+.cwrap{position:relative}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .15s}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="kick">Data &amp; Business Analyst · Project Coordination · BI &amp; IT Reporting · Dubai</p>
+    <h1>Muhammed Mishal PK</h1>
+    <p class="sum">I build Power BI dashboards and executive reports for sales, operations, marketing and finance — turning high-volume, messy data into accurate, auditable numbers and clear recommendations.</p>
+    <div class="cta">
+      <a class="btn pri" href="#contact">Get in touch</a>
+      <a class="btn" href="#projects">See projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/muhammedmishalpk" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="figs">
+      <div><b><i data-n="2" style="font-style:normal">2</i>+</b><span>years in analytics &amp; reporting</span></div>
+      <div><b data-n="12">12</b><span>dashboards built at Square Yards</span></div>
+      <div><b data-n="5">5</b><span>languages spoken</span></div>
+    </div>
+  </div>
+  <div class="dash" aria-label="Illustration of a sales performance dashboard">
+    <header><h3>Daily sales performance</h3><span class="live"><i></i>Auto-refreshed daily</span></header>
+    <div class="kpis">
+      <div><small>Leads</small><b id="k1">—</b></div>
+      <div><small>Conversion</small><b id="k2">—</b></div>
+      <div><small>Deals closed</small><b id="k3">—</b></div>
+    </div>
+    <div class="ctrl" role="group" aria-label="Dashboard controls">
+      <button class="seg" data-m="leads" aria-pressed="true">Leads</button>
+      <button class="seg" data-m="deals" aria-pressed="false">Deals</button>
+      <button class="seg" data-m="rev" aria-pressed="false">Revenue</button>
+      <button class="seg" id="play" aria-pressed="true">❚❚ Pause</button>
+    </div>
+    <div class="cwrap"><svg id="chart" role="img" aria-label="Bar chart of daily figures with conversion line"></svg><div id="tip"></div></div>
+    <p class="note">Sample figures. Hover or tap a bar, switch the metric, or pause the live feed. This mirrors the self-updating daily sales dashboard I built.</p>
+  </div>
+</div></header>
+
+<style>
+.match-s{background:var(--ink);color:var(--bg);border:0}
+.match-s .lede{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+#jd{width:100%;min-height:200px;border-radius:14px;border:0;padding:16px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mbtn{min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;border:2px solid var(--bg);background:none;color:var(--bg)}
+.mbtn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.res{background:color-mix(in srgb,var(--bg) 8%,transparent);border-radius:14px;padding:22px;min-height:200px}
+.gauge{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+.gauge svg{width:110px;height:110px;flex:none}
+.gauge b{font-size:44px;font-weight:800;line-height:1}
+.res h4{margin:14px 0 8px;font-size:15px}
+.res .tags .tag{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+.res .tags .tag.hit{background:var(--teal);border-color:var(--teal);color:#fff}
+.empty{opacity:.7}
+@media(max-width:820px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="match-s" id="match"><div class="wrap">
+  <h2>Hiring? Check the fit.</h2>
+  <p class="lede">Paste a job description and see which of its requirements match my experience — instantly, right in your browser.</p>
+  <div class="mgrid">
+    <div>
+      <label for="jd" class="sr" style="position:absolute;left:-9999px">Job description</label>
+      <textarea id="jd" placeholder="Paste a job description here…"></textarea>
+      <div class="mrow">
+        <button class="mbtn pri" id="mrun">Check match</button>
+        <button class="mbtn" id="msample">Try a sample JD</button>
+      </div>
+    </div>
+    <div class="res" id="mres" aria-live="polite"><p class="empty">Your match report will appear here.</p></div>
+  </div>
+</div></section>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grp h3{font-size:17px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:500;transition:.15s}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.static{cursor:default}
+.filterbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 0;padding:14px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:500}
+.filterbar[hidden]{display:none}
+.filterbar button{background:none;border:1.5px solid currentColor;color:inherit;border-radius:999px;padding:6px 14px;min-height:36px}
+</style>
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="lede">Tap any skill to highlight where I've used it across my roles and projects.</p>
+  <div class="groups" id="groups"></div>
+  <div class="filterbar" id="fbar" hidden><span id="ftext"></span><button id="fclear">Clear</button></div>
+</div></section>
+
+<style>
+.term{background:#14110f;color:#e8e2dc;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(0,0,0,.5)}
+.term .bar{display:flex;gap:7px;padding:12px 16px;background:#221c19;align-items:center}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:10px;font-size:13px;color:#a8998f}
+.qs{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 0}
+.qs button{flex:none;background:#2a221e;color:#e8e2dc;border:1px solid #3d322c;border-radius:8px;padding:7px 12px;font-size:13px;min-height:36px}
+.qs button:hover{border-color:#3fb8c2}
+.qline{display:flex;align-items:center;gap:10px;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.qline label{color:#3fb8c2;font-weight:700}
+#sql{flex:1;background:none;border:0;color:#fff;font:16px ui-monospace,Menlo,Consolas,monospace;outline:none;min-width:0}
+#srun{background:#0d7680;color:#fff;border:0;border-radius:8px;padding:0 16px;min-height:40px;font-weight:600}
+#sout{padding:0 16px 18px;font-size:14px;min-height:120px}
+#sout table{width:100%;border-collapse:collapse}
+#sout th{text-align:left;color:#3fb8c2;font-weight:600;padding:8px 10px;border-bottom:1px solid #3d322c}
+#sout td{padding:8px 10px;border-bottom:1px solid #2a221e;vertical-align:top}
+#sout .meta{color:#a8998f;font-family:ui-monospace,Menlo,monospace;margin:4px 0 10px}
+#sout .err{color:#ff8a8a;font-family:ui-monospace,Menlo,monospace}
+</style>
+<section id="console"><div class="wrap">
+  <h2>Query my CV</h2>
+  <p class="lede">I write SQL every day, so here's my CV as a database. Pick a query or write your own — tables: <b>roles</b>, <b>projects</b>, <b>skills</b>, <b>certs</b>, <b>languages</b>. Supports <code>WHERE column = '…'</code> and <code>LIKE '%…%'</code>.</p>
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><span>mishal_cv.db</span></div>
+    <div class="qs" id="qs"></div>
+    <form class="qline" id="sform"><label for="sql">SQL&gt;</label><input id="sql" autocomplete="off" spellcheck="false" value="SELECT * FROM roles;"><button id="srun">Run</button></form>
+    <div id="sout"></div>
+  </div>
+</div></section>
+
+<style>
+.tl{position:relative;display:grid;gap:16px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:opacity .2s,border-color .2s}
+.job::before{content:"";position:absolute;left:-26px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.job.now::before{background:var(--teal)}
+.job>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;width:100%;padding:20px 22px;cursor:pointer;border-radius:14px}
+.job>button:focus-visible{outline:3px solid var(--teal)}
+.job h3{font-size:20px}
+.job .org{color:var(--mute);font-size:15px}
+.job .when{font-size:14px;font-weight:600;color:var(--claret);text-align:right}
+.job .tog{grid-column:2;grid-row:2;justify-self:end;font-size:22px;line-height:1;transition:transform .2s}
+.job.open .tog{transform:rotate(45deg)}
+.job .body{display:none;padding:0 22px 22px}
+.job.open .body{display:block}
+.job ul{margin:0 0 14px;padding-left:20px}
+.job li{margin:6px 0}
+.win{background:color-mix(in srgb,var(--teal) 12%,transparent);border-left:3px solid var(--teal);padding:10px 14px;border-radius:6px;margin-bottom:14px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.tag.hit{background:var(--claret);border-color:var(--claret);color:#fff}
+.dim{opacity:.35}
+.match{border-color:var(--claret)!important}
+@media(max-width:560px){.job>button{grid-template-columns:minmax(0,1fr) auto}.job .when{grid-column:1;text-align:left}.job .tog{grid-row:1/3}}
+</style>
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="lede">From machine-learning internship to running live BI for a Dubai real-estate firm. Open a role for details.</p>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:opacity .2s,border-color .2s}
+.proj .big{font-size:clamp(38px,5vw,52px);font-weight:800;line-height:1;color:var(--teal)}
+.proj:nth-child(2) .big{color:var(--claret)}
+.proj .bl{font-size:14px;color:var(--mute);margin-top:-6px}
+.proj h3{font-size:20px}
+.proj p{margin:0}
+.proj .tags{margin-top:auto}
+.proj[hidden]{display:none}
+</style>
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lede">Independent work where I tested new tools on real business questions.</p>
+  <div class="ptabs" id="ptabs" role="group" aria-label="Filter projects by tool"></div>
+  <div class="projs" id="projs"></div>
+</div></section>
+
+<style>
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.deg{border-top:2px solid var(--ink);padding-top:16px}
+.deg h3{font-size:22px}
+.deg p{margin:6px 0 0;color:var(--mute)}
+.certs{list-style:none;margin:0;padding:0}
+.certs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.certs b{font-weight:600}
+.certs span{color:var(--mute);font-size:14px}
+.langs{display:grid;gap:10px;margin-top:28px}
+.lang{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7.5em;gap:12px;align-items:center;font-size:15px}
+.lang .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.lang .bar i{display:block;height:100%;background:var(--teal);border-radius:5px}
+.lang small{color:var(--mute)}
+@media(max-width:760px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="education"><div class="wrap edu">
+  <div>
+    <h2>Education</h2>
+    <div class="deg">
+      <h3>B.Tech, Computer Science</h3>
+      <p>KMEA Engineering College, Kochi · 2020–2024</p>
+    </div>
+    <div class="deg" style="margin-top:20px">
+      <h3>Data Analysis with Python</h3>
+      <p>BEAT Center of Excellence, Kochi · 2024–2025</p>
+    </div>
+    <h3 style="font-size:20px;margin-top:36px">Languages</h3>
+    <div class="langs" id="langs"></div>
+  </div>
+  <div>
+    <h2>Certifications</h2>
+    <ul class="certs" id="certs"></ul>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--teal);color:#fff;border:0}
+.contact h2{font-size:clamp(34px,5.5vw,56px)}
+.contact p{max-width:58ch;font-size:18px;opacity:.92}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:28px}
+.cbox{background:rgba(255,255,255,.12);border-radius:14px;padding:18px}
+.cbox small{display:block;opacity:.8;font-size:14px}
+.cbox b{display:block;font-size:17px;overflow-wrap:anywhere;margin:4px 0 10px}
+.cbox a,.cbox button{color:#fff;background:none;border:1.5px solid #fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;text-decoration:none;display:inline-block;min-height:36px}
+footer{padding:24px 0;font-size:14px;color:var(--mute)}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <p>Open to analyst, BI, project coordination and IT reporting roles across the UAE and the wider GCC.</p>
+  <div class="cgrid">
+    <div class="cbox"><small>Email</small><b id="em">muhammedmishalpk1@gmail.com</b><button data-copy="muhammedmishalpk1@gmail.com">Copy email</button></div>
+    <div class="cbox"><small>Phone / WhatsApp</small><b>+971 50 956 7653</b><button data-copy="+971509567653">Copy number</button></div>
+    <div class="cbox"><small>LinkedIn</small><b>linkedin.com/in/muhammedmishalpk</b><a href="https://www.linkedin.com/in/muhammedmishalpk" target="_blank" rel="noopener">Open profile</a></div>
+  </div>
+</div></section>
+<footer><div class="wrap">© Muhammed Mishal PK · Dubai, UAE</div></footer>
+
+<script>
+{
+const skills=[
+ {g:"Business intelligence",s:["Power BI","DAX","Data modeling","Tableau","KPI tracking","Executive reporting"]},
+ {g:"Excel",s:["Pivot Tables","XLOOKUP","INDEX-MATCH","Power Query","VLOOKUP"]},
+ {g:"Data & code",s:["SQL","Python","Pandas","NumPy","REST APIs","LLM APIs"]},
+ {g:"Analysis",s:["Trend & variance","Root-cause analysis","Anomaly detection","Data validation","Funnel analysis"]},
+ {g:"Business",s:["Stakeholder management","Requirements gathering","Process documentation"]}
+];
+const jobs=[
+ {t:"Data Analyst & CRM Executive",o:"Square Yards UAE · Dubai",w:"Aug 2025 – Present",now:1,
+  win:"Built 12 dashboards — including one that updates sales performance automatically every day.",
+  b:["Build Power BI dashboards with DAX to track KPIs across departments.","Clean, transform and model high-volume operational and customer data in Excel, SQL and Power Query.","Analyse conversion funnels and demand patterns, flag anomalies and recommend capacity and growth actions.","Keep multiple live dashboards accurate, auditable and SLA-compliant.","Partner with operations, sales, marketing and finance on executive reports."],
+  k:["Power BI","DAX","Data modeling","KPI tracking","Executive reporting","SQL","Power Query","Funnel analysis","Anomaly detection","Data validation","Stakeholder management"]},
+ {t:"Data Analyst",o:"P K M Enterprises · Malappuram, Kerala",w:"May 2024 – Jul 2025",
+  b:["Built Power BI dashboards for sales, asset utilisation, inventory and financial metrics.","Automated report refreshes with SQL and Power Query workflows using Pivot Tables, VLOOKUP and INDEX-MATCH.","Ran trend, variance and root-cause analysis with validation checks.","Documented reporting processes for the team."],
+  k:["Power BI","Data modeling","SQL","Power Query","Pivot Tables","VLOOKUP","INDEX-MATCH","Trend & variance","Root-cause analysis","Data validation","Process documentation","Executive reporting"]},
+ {t:"Machine Learning Intern",o:"NextGenPro Innovations · Kochi",w:"May 2023",
+  b:["Preprocessed data with Python (Pandas, NumPy) for predictive modelling.","Built prototype model-evaluation dashboards.","Integrated REST APIs into the data pipeline."],
+  k:["Python","Pandas","NumPy","REST APIs","Data validation"]}
+];
+const projs=[
+ {big:"30%",bl:"faster reporting",t:"AI-Powered BI Assistant",d:"GPT prompts that write SQL from plain-English questions and summarise Power BI KPIs for managers.",k:["Python","LLM APIs","SQL","Power BI","Requirements gathering"]},
+ {big:"12%",bl:"market-share dip found",t:"Hospitality Business Analytics",d:"Spotted a 12% market-share decline for a hotel chain and built strategy dashboards to explain and track it.",k:["Power BI","Pivot Tables","Trend & variance","Root-cause analysis","KPI tracking"]},
+ {big:"5,000+",bl:"reviews analysed",t:"British Airways Reviews Analysis",d:"Sentiment and service-quality analysis of customer reviews to pinpoint where the experience breaks down.",k:["SQL","Tableau","Pivot Tables","Trend & variance"]}
+];
+const certs=[["IBM Data Analysis with Python","2025"],["Google Business Analytics","2024"],["NPTEL – AI & Machine Learning",""],["Coursera – Project Management Foundations",""]];
+const langs=[["English","Fluent",90],["Malayalam","Native",100],["Tamil","Proficient",70],["Hindi","Proficient",70],["Arabic","Conversational",45]];
+
+const $=id=>document.getElementById(id);
+let sel=null;
+
+$("groups").innerHTML=skills.map(g=>`<div class="grp"><h3>${g.g}</h3><div class="chips">${g.s.map(s=>`<button class="chip" aria-pressed="false" data-s="${s}">${s}</button>`).join("")}</div></div>`).join("");
+
+$("tl").innerHTML=jobs.map((j,i)=>`<article class="job${j.now?" now":""}${i==0?" open":""}" data-k="${j.k.join("|")}">
+ <button aria-expanded="${i==0}"><div><h3>${j.t}</h3><div class="org">${j.o}</div></div><div class="when">${j.w}</div><span class="tog" aria-hidden="true">+</span></button>
+ <div class="body">${j.win?`<div class="win">${j.win}</div>`:""}<ul>${j.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tags">${j.k.map(x=>`<span class="tag" data-t="${x}">${x}</span>`).join("")}</div></div></article>`).join("");
+
+const tools=["All","Power BI","SQL","Python","Tableau"];
+let tool="All";
+$("ptabs").innerHTML=tools.map(t=>`<button class="chip" data-p="${t}" aria-pressed="${t=="All"}">${t}</button>`).join("");
+$("projs").innerHTML=projs.map(p=>`<article class="proj" data-k="${p.k.join("|")}"><div><div class="big">${p.big}</div><div class="bl">${p.bl}</div></div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.k.map(x=>`<span class="tag" data-t="${x}">${x}</span>`).join("")}</div></article>`).join("");
+
+$("certs").innerHTML=certs.map(c=>`<li><b>${c[0]}</b><span>${c[1]}</span></li>`).join("");
+$("langs").innerHTML=langs.map(l=>`<div class="lang"><span>${l[0]}</span><div class="bar"><i style="width:${l[2]}%"></i></div><small>${l[1]}</small></div>`).join("");
+
+function apply(){
+ document.querySelectorAll("#groups .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.s===sel));
+ let n=0;
+ document.querySelectorAll(".job,.proj").forEach(el=>{
+  const has=!sel||el.dataset.k.split("|").includes(sel);
+  el.classList.toggle("dim",!!sel&&!has);
+  el.classList.toggle("match",!!sel&&has);
+  if(sel&&has){n++;if(el.classList.contains("job")){el.classList.add("open");el.querySelector("button").setAttribute("aria-expanded","true")}}
+  const pt=el.classList.contains("proj")?(tool=="All"||el.dataset.k.split("|").includes(tool)):true;
+  el.hidden=!pt;
+ });
+ document.querySelectorAll(".tag").forEach(t=>t.classList.toggle("hit",t.dataset.t===sel));
+ $("fbar").hidden=!sel;
+ if(sel)$("ftext").textContent=`${sel}: used in ${n} ${n==1?"role or project":"roles and projects"} — highlighted below.`;
+}
+$("groups").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;sel=sel===c.dataset.s?null:c.dataset.s;apply()});
+$("fclear").addEventListener("click",()=>{sel=null;apply()});
+$("tl").addEventListener("click",e=>{const b=e.target.closest(".job>button");if(!b)return;const j=b.parentElement;const o=j.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+$("ptabs").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;tool=c.dataset.p;document.querySelectorAll("#ptabs .chip").forEach(x=>x.setAttribute("aria-pressed",x===c));apply()});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const old=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(err){b.textContent="Select & copy above"}setTimeout(()=>b.textContent=old,1800)});
+
+/* ---------- hero dashboard (sample data) ---------- */
+const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+let data=[42,51,47,63,58,71,66];
+let metric="leads",playing=!matchMedia("(prefers-reduced-motion:reduce)").matches,timer;
+const svg=$("chart"),tip=$("tip");
+const conv=v=>Math.round(v*0.18+((v*7)%5));
+const val=v=>metric=="leads"?v:metric=="deals"?conv(v):conv(v)*48;
+const fmt=n=>metric=="rev"?"AED "+(n>=1000?(n/1000).toFixed(0)+"k":n):String(n);
+const unit={leads:"leads",deals:"deals",rev:"revenue"};
+function draw(){
+ const W=svg.clientWidth||400,H=190,pb=22,pt=10,bw=W/days.length;
+ const vals=data.map(val),max=Math.max(...vals)*1.15;
+ let s="";
+ vals.forEach((v,i)=>{const h=(v/max)*(H-pb-pt);s+=`<rect data-i="${i}" x="${i*bw+bw*.18}" y="${H-pb-h}" width="${bw*.64}" height="${h}" rx="4" fill="${metric=="leads"?"var(--teal)":"var(--claret)"}" opacity="${i==vals.length-1?1:.55}"/><text x="${i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${days[i]}</text>`});
+ if(metric=="leads"){const cv=data.map(conv);const pts=cv.map((c,i)=>`${i*bw+bw/2},${H-pb-(c/20)*(H-pb-pt)}`).join(" ");
+  s+=`<polyline points="${pts}" fill="none" stroke="var(--claret)" stroke-width="2.5" stroke-linejoin="round"/>`+cv.map((c,i)=>`<circle cx="${i*bw+bw/2}" cy="${H-pb-(c/20)*(H-pb-pt)}" r="3.5" fill="var(--claret)"/>`).join("")}
+ svg.innerHTML=s;
+ const tot=data.reduce((a,b)=>a+b,0),deals=data.map(conv).reduce((a,b)=>a+b,0);
+ $("k1").textContent=tot;$("k2").textContent=(deals/tot*100).toFixed(1)+"%";$("k3").textContent=deals;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+function tick(){data=data.slice(1).concat(Math.round(40+Math.random()*35));days.push(days.shift());draw()}
+function setPlay(p){playing=p;clearInterval(timer);if(p)timer=setInterval(tick,3000);$("play").textContent=p?"❚❚ Pause":"▶ Play";$("play").setAttribute("aria-pressed",p)}
+setPlay(playing);
+$("play").addEventListener("click",()=>setPlay(!playing));
+document.querySelectorAll(".seg[data-m]").forEach(b=>b.addEventListener("click",()=>{metric=b.dataset.m;document.querySelectorAll(".seg[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}));
+function showTip(e){const r=e.target.closest("rect");if(!r){tip.style.opacity=0;return}const i=+r.dataset.i;const box=svg.getBoundingClientRect(),rb=r.getBoundingClientRect();
+ tip.textContent=`${days[i]}: ${fmt(val(data[i]))} ${metric=="rev"?"":unit[metric]}`;tip.style.left=(rb.left-box.left+rb.width/2)+"px";tip.style.top=(rb.top-box.top)+"px";tip.style.opacity=1}
+svg.addEventListener("pointermove",showTip);svg.addEventListener("click",showTip);svg.addEventListener("pointerleave",()=>tip.style.opacity=0);
+
+/* ---------- JD matcher ---------- */
+const dict=[
+ ["Power BI",1,["power bi","powerbi","power-bi"]],["DAX",1,["dax"]],["Data modeling",1,["data model","data modelling","data modeling","star schema"]],
+ ["Tableau",1,["tableau"]],["Excel",1,["excel","spreadsheet"]],["Pivot Tables",1,["pivot"]],["XLOOKUP / VLOOKUP",1,["xlookup","vlookup","hlookup","index-match","index match","lookup"]],
+ ["Power Query",1,["power query","etl"]],["SQL",1,["sql","t-sql","mysql","postgres","database","queries"]],["Python",1,["python","pandas","numpy"]],
+ ["Dashboards",1,["dashboard"]],["KPI tracking",1,["kpi","metrics","performance indicator"]],["MIS / executive reporting",1,["mis","reporting","reports","executive"]],
+ ["Data cleaning",1,["data cleaning","cleansing","data quality","transform"]],["Data validation & audits",1,["validation","accuracy","audit","integrity"]],
+ ["Trend & variance analysis",1,["trend","variance","forecast"]],["Root-cause analysis",1,["root cause","root-cause"]],["Anomaly detection",1,["anomal"]],
+ ["Funnel / conversion analysis",1,["funnel","conversion"]],["CRM",1,["crm"]],["Stakeholder management",1,["stakeholder"]],["Requirements gathering",1,["requirement"]],
+ ["Process documentation",1,["documentation","document process","sop"]],["Cross-functional collaboration",1,["cross-functional","cross functional","collaborat"]],
+ ["SLA compliance",1,["sla"]],["REST APIs",1,["api"]],["Machine learning",1,["machine learning","predictive","ml model"]],["AI / LLM tools",1,["llm","gpt","generative ai","genai"]],
+ ["Project management",1,["project management","project coordinat","pmo"]],["Arabic",1,["arabic"]],["Hindi",1,["hindi"]],["Malayalam",1,["malayalam"]],
+ ["Looker",0,["looker"]],["Qlik",0,["qlik"]],["Snowflake",0,["snowflake"]],["Azure",0,["azure"]],["AWS",0,["aws"]],["Google Analytics",0,["google analytics","ga4"]],
+ ["SAP",0,["sap "]],["R",0,[" r,"," r ","r programming"]],["Salesforce",0,["salesforce"]],["Alteryx",0,["alteryx"]],["Spark",0,["spark"]]
+];
+const sample=`We are looking for a Data Analyst to join our Dubai team. You will build Power BI dashboards and write DAX measures, track KPIs and prepare MIS and executive reports for senior management. Strong SQL and advanced Excel (pivot tables, XLOOKUP, Power Query) required. You will clean and validate data, run trend and variance analysis, investigate root causes and work with stakeholders across sales, operations and finance. Experience with Snowflake or Azure is a plus. Arabic is an advantage.`;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function runMatch(){
+ const t=" "+$("jd").value.toLowerCase().replace(/\s+/g," ")+" ";
+ const box=$("mres");
+ if(t.trim().length<20){box.innerHTML=`<p class="empty">Paste a longer job description, or try the sample.</p>`;return}
+ const found=dict.filter(d=>d[2].some(k=>t.includes(k)));
+ if(!found.length){box.innerHTML=`<p class="empty">No analytics or BI requirements recognised in that text.</p>`;return}
+ const have=found.filter(d=>d[1]),miss=found.filter(d=>!d[1]);
+ const pct=Math.round(have.length/found.length*100),C=2*Math.PI*46;
+ box.innerHTML=`<div class="gauge"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="10"/><circle cx="55" cy="55" r="46" fill="none" stroke="#3fb8c2" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 55 55)" id="garc"/></svg><div><b><span id="gnum">0</span>%</b><div>of recognised requirements matched</div></div></div>
+ <h4>Matched (${have.length})</h4><div class="tags">${have.map(d=>`<span class="tag hit">${esc(d[0])}</span>`).join("")}</div>
+ ${miss.length?`<h4>Not on my CV yet (${miss.length})</h4><div class="tags">${miss.map(d=>`<span class="tag">${esc(d[0])}</span>`).join("")}</div>`:""}`;
+ requestAnimationFrame(()=>{const a=$("garc");a.style.transition="stroke-dashoffset 1s ease";a.style.strokeDashoffset=C*(1-pct/100)});
+ countTo($("gnum"),pct,900);
+}
+$("mrun").addEventListener("click",runMatch);
+$("msample").addEventListener("click",()=>{$("jd").value=sample;runMatch()});
+
+/* ---------- SQL console ---------- */
+const db={
+ roles:jobs.map(j=>({title:j.t,company:j.o.split(" · ")[0],location:j.o.split(" · ")[1],period:j.w,skill:j.k.join(", ")})),
+ projects:projs.map(p=>({name:p.t,result:p.big+" "+p.bl,skill:p.k.join(", ")})),
+ skills:skills.flatMap(g=>g.s.map(s=>({skill:s,category:g.g}))),
+ certs:certs.map(c=>({name:c[0],year:c[1]||"—"})),
+ languages:langs.map(l=>({language:l[0],level:l[1]}))
+};
+const presets=["SELECT * FROM roles;","SELECT name, result FROM projects;","SELECT * FROM projects WHERE skill LIKE '%Power BI%';","SELECT skill FROM skills WHERE category = 'Excel';","SELECT * FROM certs;","SELECT * FROM languages;","SELECT COUNT(*) FROM skills;"];
+$("qs").innerHTML=presets.map(q=>`<button type="button">${esc(q)}</button>`).join("");
+function runSQL(q){
+ const out=$("sout"),t0=performance.now();
+ const m=q.trim().replace(/;$/,"").match(/^select\s+(.+?)\s+from\s+(\w+)(?:\s+where\s+(\w+)\s*(=|like)\s*'([^']*)')?(?:\s+limit\s+(\d+))?$/i);
+ if(!m){out.innerHTML=`<p class="err">Syntax error. Try: SELECT * FROM projects WHERE skill LIKE '%SQL%';</p>`;return}
+ let [,cols,tbl,wc,op,wv,lim]=m;tbl=tbl.toLowerCase();
+ const rows0=db[tbl];
+ if(!rows0){out.innerHTML=`<p class="err">Table '${esc(tbl)}' not found. Tables: ${Object.keys(db).join(", ")}</p>`;return}
+ let rows=rows0;
+ if(wc){const c=wc.toLowerCase();if(!(c in rows0[0])){out.innerHTML=`<p class="err">Unknown column '${esc(wc)}'. Columns: ${Object.keys(rows0[0]).join(", ")}</p>`;return}
+  const v=wv.toLowerCase();rows=rows.filter(r=>{const x=String(r[c]).toLowerCase();if(op.toLowerCase()=="=")return x===v;const re=new RegExp("^"+v.split("%").map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join(".*")+"$");return re.test(x)})}
+ if(lim)rows=rows.slice(0,+lim);
+ const ms=(performance.now()-t0+0.3).toFixed(1);
+ if(/^count\(\*\)$/i.test(cols.trim())){out.innerHTML=`<p class="meta">1 row · ${ms} ms</p><table><tr><th>count</th></tr><tr><td>${rows.length}</td></tr></table>`;return}
+ let keys=cols.trim()=="*"?Object.keys(rows0[0]):cols.split(",").map(s=>s.trim().toLowerCase());
+ const bad=keys.find(k=>!(k in rows0[0]));
+ if(bad){out.innerHTML=`<p class="err">Unknown column '${esc(bad)}'. Columns: ${Object.keys(rows0[0]).join(", ")}</p>`;return}
+ out.innerHTML=`<p class="meta">${rows.length} row${rows.length==1?"":"s"} · ${ms} ms</p>`+(rows.length?`<div class="scroll"><table><tr>${keys.map(k=>`<th>${esc(k)}</th>`).join("")}</tr>${rows.map(r=>`<tr>${keys.map(k=>`<td>${esc(r[k])}</td>`).join("")}</tr>`).join("")}</table></div>`:"");
+}
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;typeQuery(b.textContent)});
+$("sform").addEventListener("submit",e=>{e.preventDefault();runSQL($("sql").value)});
+let typing;
+function typeQuery(q){clearInterval(typing);const inp=$("sql");if(matchMedia("(prefers-reduced-motion:reduce)").matches){inp.value=q;runSQL(q);return}
+ let i=0;inp.value="";typing=setInterval(()=>{inp.value=q.slice(0,++i);if(i>=q.length){clearInterval(typing);runSQL(q)}},18)}
+runSQL($("sql").value);
+
+/* ---------- count-up, reveal, progress ---------- */
+function countTo(el,n,d){const s=performance.now();const f=t=>{const p=Math.min(1,(t-s)/d);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(!reduce){
+ document.querySelectorAll("[data-n]").forEach(el=>countTo(el,+el.dataset.n,1200));
+ const els=document.querySelectorAll(".grp,.job,.proj,.deg,.certs li,.cbox,.term,.res");
+ els.forEach(e=>e.classList.add("rv"));
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+ els.forEach(e=>io.observe(e));
+ const langIo=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll(".lang .bar i").forEach(b=>{b.style.width=b.dataset.w});langIo.disconnect()}}),{threshold:.3});
+ document.querySelectorAll(".lang .bar i").forEach(b=>{b.dataset.w=b.style.width;b.style.transition="width 1s ease";b.style.width="0"});
+ langIo.observe($("langs"));
+}
+const prog=$("prog");
+addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+apply();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
